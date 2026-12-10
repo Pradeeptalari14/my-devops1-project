@@ -28,14 +28,14 @@ jobs:
         exit-code: 0
 
     - name: Login to GHCR
-      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
     - name: Tag Image
       run: |
-        IMAGE="ghcr.io/:latest"
-        docker tag myapp ""
+        IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+        docker tag myapp "${IMAGE}"
 
     - name: Push Image
       run: |
-        IMAGE="ghcr.io/:latest"
-        docker push ""
+        IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+        docker push "${IMAGE}"
